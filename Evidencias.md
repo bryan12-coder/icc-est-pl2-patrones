@@ -7,7 +7,7 @@
 
 | ID | Operación / entrada | Resultado esperado | Resultado real | Estado | Evidencia |
 |---|---|---|---|---|---|
-| CA01 | Abrir SnakeLab. | Se visualiza el tablero y la partida inicia en Preparado, sin movimiento. | Al abrir la aplicación, apareció el vestidor con la vista previa y las opciones de personalización. | Aprobado |  assents/InicioSnakeC01.png |
+| CA01 | Abrir SnakeLab. | Se visualiza el tablero y la partida inicia en Preparado, sin movimiento. | Al abrir la aplicación, apareció el vestidor con la vista previa y las opciones de personalización. | Aprobado |  (..assents/InicioSnakeC01.png )|
 | CA02 | Iniciar y cambiar dirección con flechas. | La serpiente se desplaza y se impide el giro de 180°. | La serpiente respondió a las flechas y rechazó el cambio directo hacia la dirección opuesta. | Aprobado | assents/FlechasCA02.png |
 | CA03 | Pausar y reanudar. | La posición y la duración de los efectos no cambian durante la pausa. | Al presionar Espacio, la serpiente se detuvo y conservó su posición; al presionarlo nuevamente, continuó moviéndose. | Aprobado | assents/PausaryReanudarCA03.png |
 | CA04 | Provocar colisión con un borde. | La partida pasa a Terminado y se detiene el desplazamiento. | Al chocar contra un borde, apareció FIN DE LA PARTIDA y la serpiente dejó de moverse. | Aprobado | assents/ColisionCA04.png  |
@@ -52,6 +52,9 @@ javac -version
 3. Copiar el JAR a la raíz del repositorio:
 cp app/build/libs/SnakeLab.jar SnakeLab.jar
 4. Ejecutar el juego desde la terminal:
+java -jar SnakeLab.jar
+5. Windows:
+.\gradlew.bat clean jar
 java -jar SnakeLab.jar
 
 
