@@ -54,17 +54,10 @@ src/
 Abre **PowerShell** o, en **Visual Studio Code**, ve a Terminal
 
 ```powershell
-# Ver la versión de Windows
-winver
 
 # Comprobar la versión de Java
 java -version
 
-# Entrar a la carpeta del JAR (reemplaza la ruta)
-cd "C:\ruta\del\juego"
-
-# Ver los archivos JAR disponibles
-dir *.jar
 
 # Iniciar SnakeLab
 java -jar ".\SnakeLab.jar"
@@ -76,17 +69,11 @@ java -jar ".\SnakeLab.jar"
 Abre **Terminal** o, en **Visual Studio Code**, ve a Terminal
 
 ```bash
-# Ver la versión de macOS
-sw_vers
 
 # Comprobar la versión de Java
 java -version
 
-# Entrar a la carpeta del JAR (reemplaza la ruta)
-cd "/Users/tuusuario/ruta/del/juego"
 
-# Ver los archivos JAR disponibles
-ls *.jar
 
 # Iniciar SnakeLab
 java -jar "./SnakeLab.jar"
