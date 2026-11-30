@@ -25,6 +25,36 @@
 | CA16 | Provocar una colisión para demostrar el patrón State. | La partida cambia al estado Terminado y se detiene el movimiento. | Al chocar contra el borde, la partida cambió a EstadoTerminado, mostró FIN DE LA PARTIDA y la serpiente dejó de moverse.  | Aprobado | assents/ColisionCA16.png |
 | CA17 | Ejecutar `java -jar SnakeLab.jar`. | El juego abre desde terminal, sin iniciar el IDE, con la versión documentada. | El juego abrió correctamente desde la terminal mediante el archivo JAR.  | Aprobado | assents/ArchivoJarCA17.png |
 
+## Conclusiones:
+
+1. Este juego nos permitio convinar los patrones de diseño State, Decorator y Abastract Factory llegando a facilitar que podamos reutilizar le codigo y oranizarlo de manera clara sin que tengamos que modificar toda una clase par agregar una parte de codigo.
+
+2. La organizacion de cada implementacion del MODELO VISTA CONTROLADOR nos permitio separar la logica que tiene el juego de la interfaz y el control de cada accion.
+
+3. El ejecutale jar nos permitio verificar que la aplicacion funcione de manera independirte, llegando a si a tener muy en cuenta las versiones de java y la distribucion del sofware
+
+4. El patron escogido nos permitio crear diferentes tipos de alimentos vivniendo de una misma, en un futuro si queremos agregar un nuevo tipo de comida lo vamos a poder hacer sin tener que cambial gran parte del codigo, ayudando a que este tipo de juego sea mas facil de modificar.
+## Generacion del archivo jar
+Se genero un archivo jar ejecutable el cual nos va a permitir abrir el juego sin tener que utilizar visual
+Versiones utilizadas
+
+## Sistema operativo: macOS.
+Java: OpenJDK 25.0.4.1 LTS.
+Compilador: javac 25.0.4.1.
+Herramienta de compilación: Gradle.
+Clase principal: edu.ups.pap.App.
+## Comandos utilizados
+1. Verificar las versiones de Java:
+java -version
+javac -version
+2. Compilar el proyecto y generar el JAR:
+./gradlew :app:jar
+3. Copiar el JAR a la raíz del repositorio:
+cp app/build/libs/SnakeLab.jar SnakeLab.jar
+4. Ejecutar el juego desde la terminal:
+java -jar SnakeLab.jar
+
+
 
 
 
