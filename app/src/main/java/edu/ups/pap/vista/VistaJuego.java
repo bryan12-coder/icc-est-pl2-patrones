@@ -69,6 +69,7 @@ public class VistaJuego extends JFrame {
         footer.setBorder(new EmptyBorder(14, 30, 14, 30));
         add(footer, BorderLayout.SOUTH);
         refresh();
+        
     }
 
     private JPanel createHeader() {
@@ -76,7 +77,7 @@ public class VistaJuego extends JFrame {
         header.setBackground(PANEL);
         header.setBorder(new EmptyBorder(20, 30, 20, 30));
         JPanel brand = vertical();
-        brand.add(label("SnakeLab   /   V2.0 ARCADE", 28, GREEN, true));
+        brand.add(label("SnakeLab   ", 28, GREEN, true));
         brand.add(label("¡El clásico juego sin fin reinventado!", 14, MUTED, false));
         header.add(brand, BorderLayout.WEST);
         JButton rules = button("Reglas");
@@ -576,10 +577,17 @@ public class VistaJuego extends JFrame {
 
             if (velocidad < 0 || velocidad >= intervalos.length)
                 throw new IllegalArgumentException("Velocidad inválida");
+
+            //Abstract Factory 
             partida = new Partida(velocidad == 2 ? new FabricaComidaRapida() : new FabricaComidaClasica(),
                     intervalos[velocidad]);
+
+
+            //Decorator 
             cuerpo = new DecoradorColor(new AparienciaBase(), color);
             cabeza = new DecoradorSombrero(new DecoradorGafas(new DecoradorOjos(cuerpo)));
+
+
             try {
                 if (prefs != null)
                     record = prefs.getInt("record", 0);
@@ -595,6 +603,9 @@ public class VistaJuego extends JFrame {
             centro.add(crearLateral(), BorderLayout.EAST);
             add(centro, BorderLayout.CENTER);
             instalarTeclas();
+
+ 
+            //Uso de State 
             timer = new Timer(partida.getVelocidad(), e -> {
                 partida.actualizar();
                 timerDelay();
@@ -605,6 +616,8 @@ public class VistaJuego extends JFrame {
             timer.setCoalesce(true);
             actualizarVista();
         }
+
+
 
         public void iniciar() {
             partida.iniciar();
@@ -757,6 +770,9 @@ public class VistaJuego extends JFrame {
             p.add(Box.createVerticalGlue());
             return p;
         }
+        
+
+        // Uso del State
 
         private void alternarPausa() {
             if (partida.estaJugando())
@@ -776,6 +792,10 @@ public class VistaJuego extends JFrame {
             actualizarVista();
 
         }
+
+
+
+
 
         private void instalarTeclas() {
             bind("UP", "arriba", () -> partida.manejarEntrada(Direccion.ARRIBA));
@@ -932,9 +952,13 @@ public class VistaJuego extends JFrame {
                     g.drawLine(x + 10, y + 3, x + 13, y);
                 }
                 ArrayList<Posicion> segmentos = partida.getSerpiente().getSegmentos();
+
+                //Decorator
                 for (int i = segmentos.size() - 1; i > 0; i--)
                     cuerpo.dibujar(g, segmentos.get(i));
                 cabeza.dibujar(g, segmentos.get(0));
+
+
                 g.setColor(new Color(50, 76, 91));
                 g.setStroke(new BasicStroke(1));
                 g.drawRect(0, 0, 400, 300);
